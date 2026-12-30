@@ -10,6 +10,7 @@ namespace Microsoft.Extensions.DependencyInjection
     using Microsoft.Extensions.DependencyInjection.Extensions;
     using PosInformatique.Foundations.Emailing;
     using PosInformatique.Foundations.Emailing.Smtp;
+    using PosInformatique.Foundations.Net;
 
     /// <summary>
     /// Extension methods to configure the SMTP provider for the <see cref="IEmailManager"/>.
@@ -26,11 +27,11 @@ namespace Microsoft.Extensions.DependencyInjection
         /// <returns>The <paramref name="builder"/> instance to continue the configuration of the emailing feature.</returns>
         /// <exception cref="ArgumentNullException">Thrown when the <paramref name="builder"/> argument is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentException">Thrown when the host is null, empty, or white space.</exception>
-        /// <exception cref="ArgumentOutOfRangeException">Thrown when the port is outside the valid port range.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="port"/> is the default port value.</exception>
         public static EmailingBuilder UseSmtp(
             this EmailingBuilder builder,
             string host,
-            int port,
+            Port port,
             ICredentials? credentials = null)
         {
             ArgumentNullException.ThrowIfNull(builder);

@@ -4,6 +4,9 @@
 
 ### 1.9.0
 
+#### PosInformatique.Foundations.Emailing.Smtp
+- Added a new [package](./src/Emailing.Smtp/README.md) with an SMTP email provider based on MailKit.
+
 #### PosInformatique.Foundations.Net
 - Added a new [package](./src/Net/README.md) with the `Port` value type.
 

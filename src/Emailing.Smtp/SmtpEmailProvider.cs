@@ -12,6 +12,7 @@ namespace PosInformatique.Foundations.Emailing.Smtp
     using MailKit.Net.Smtp;
     using MailKit.Security;
     using MimeKit;
+    using PosInformatique.Foundations.Net;
 
     /// <summary>
     /// Implementation of the <see cref="IEmailProvider"/> to send e-mails using SMTP.
@@ -22,7 +23,7 @@ namespace PosInformatique.Foundations.Emailing.Smtp
 
         private readonly string host;
 
-        private readonly int port;
+        private readonly Port port;
 
         private readonly ICredentials? credentials;
 
@@ -35,11 +36,11 @@ namespace PosInformatique.Foundations.Emailing.Smtp
         /// <param name="credentials">The credentials used to authenticate, or <see langword="null"/> for anonymous access.</param>
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="smtpClientFactory"/> is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentException">Thrown when <paramref name="host"/> is null, empty, or white space.</exception>
-        /// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="port"/> is outside the valid port range.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="port"/> is the default port value.</exception>
         public SmtpEmailProvider(
             ISmtpClientFactory smtpClientFactory,
             string host,
-            int port,
+            Port port,
             ICredentials? credentials)
         {
             ArgumentNullException.ThrowIfNull(smtpClientFactory);
@@ -104,13 +105,13 @@ namespace PosInformatique.Foundations.Emailing.Smtp
             }
         }
 
-        internal static void ValidateServer(string host, int port)
+        internal static void ValidateServer(string host, Port port)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(host);
 
-            if (port is < 1 or > 65535)
+            if (port < Port.MinValue)
             {
-                throw new ArgumentOutOfRangeException(nameof(port), port, "The port must be between 1 and 65535.");
+                throw new ArgumentOutOfRangeException(nameof(port), (int)port, "The port must be between 1 and 65535.");
             }
         }
 

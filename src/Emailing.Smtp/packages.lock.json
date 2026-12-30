@@ -69,6 +69,9 @@
       "PosInformatique.Foundations.MediaTypes": {
         "type": "Project"
       },
+      "PosInformatique.Foundations.Net": {
+        "type": "Project"
+      },
       "PosInformatique.Foundations.Text.Templating": {
         "type": "Project"
       },
@@ -151,6 +154,9 @@
       "PosInformatique.Foundations.MediaTypes": {
         "type": "Project"
       },
+      "PosInformatique.Foundations.Net": {
+        "type": "Project"
+      },
       "PosInformatique.Foundations.Text.Templating": {
         "type": "Project"
       }
@@ -221,6 +227,9 @@
         }
       },
       "PosInformatique.Foundations.MediaTypes": {
+        "type": "Project"
+      },
+      "PosInformatique.Foundations.Net": {
         "type": "Project"
       },
       "PosInformatique.Foundations.Text.Templating": {
@@ -309,6 +318,9 @@
         }
       },
       "PosInformatique.Foundations.MediaTypes": {
+        "type": "Project"
+      },
+      "PosInformatique.Foundations.Net": {
         "type": "Project"
       },
       "PosInformatique.Foundations.Text.Templating": {

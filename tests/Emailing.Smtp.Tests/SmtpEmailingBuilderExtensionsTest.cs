@@ -92,10 +92,6 @@ namespace PosInformatique.Foundations.Emailing.Smtp.Tests
 
             var invalidHost = () => builder.UseSmtp(" ", 587);
             invalidHost.Should().ThrowExactly<ArgumentException>().WithParameterName("host");
-
-            var invalidPort = () => builder.UseSmtp("smtp.example.com", 0);
-            invalidPort.Should().ThrowExactly<ArgumentOutOfRangeException>().WithParameterName("port");
-            builder.Services.Should().BeEmpty();
         }
 
         [Fact]

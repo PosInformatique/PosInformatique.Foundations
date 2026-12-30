@@ -12,6 +12,7 @@ namespace PosInformatique.Foundations.Emailing.Smtp.Tests
     using MailKit.Security;
     using MimeKit;
     using PosInformatique.Foundations.EmailAddresses;
+    using PosInformatique.Foundations.Net;
 
     public class SmtpEmailProviderTest
     {
@@ -89,15 +90,18 @@ namespace PosInformatique.Foundations.Emailing.Smtp.Tests
             attachment.Content.CanRead.Should().BeTrue();
         }
 
-        [Fact]
-        public async Task SendAsync_WithoutAuthentication()
+        [Theory]
+        [InlineData(1)]
+        [InlineData(25)]
+        [InlineData(65535)]
+        public async Task SendAsync_WithoutAuthentication(int portNumber)
         {
             var cancellationToken = new CancellationTokenSource().Token;
             var smtpClient = new Mock<ISmtpClient>(MockBehavior.Strict);
             var smtpClientFactory = new Mock<ISmtpClientFactory>(MockBehavior.Strict);
             smtpClientFactory.Setup(f => f.Create()).Returns(smtpClient.Object);
             smtpClient.Setup(c => c.Dispose());
-            smtpClient.Setup(c => c.ConnectAsync("smtp.example.com", 25, SecureSocketOptions.Auto, cancellationToken))
+            smtpClient.Setup(c => c.ConnectAsync("smtp.example.com", portNumber, SecureSocketOptions.Auto, cancellationToken))
                 .Returns(Task.CompletedTask);
             smtpClient.Setup(c => c.SendAsync(It.Is<MimeMessage>(m => m.Subject == "The subject"), cancellationToken, null))
                 .ReturnsAsync("250 OK");
@@ -107,7 +111,7 @@ namespace PosInformatique.Foundations.Emailing.Smtp.Tests
             var provider = new SmtpEmailProvider(
                 smtpClientFactory.Object,
                 "smtp.example.com",
-                25,
+                portNumber,
                 null);
             var message = new EmailMessage(
                 new EmailContact(EmailAddress.Parse("sender@domain.com"), string.Empty),
@@ -171,6 +175,16 @@ namespace PosInformatique.Foundations.Emailing.Smtp.Tests
 
             act.Should().ThrowExactly<ArgumentNullException>()
                 .WithParameterName("smtpClientFactory");
+        }
+
+        [Fact]
+        public void Constructor_WithDefaultPort()
+        {
+            var factory = Mock.Of<ISmtpClientFactory>(MockBehavior.Strict);
+            var act = () => new SmtpEmailProvider(factory, "smtp.example.com", default(Port), null);
+
+            act.Should().ThrowExactly<ArgumentOutOfRangeException>()
+                .WithParameterName("port");
         }
     }
 }
