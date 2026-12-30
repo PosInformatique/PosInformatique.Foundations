@@ -64,6 +64,10 @@
     <Project Path="src/Emailing.Mailjet/Emailing.Mailjet.csproj" />
     <Project Path="tests/Emailing.Mailjet.Tests/Emailing.Mailjet.Tests.csproj" />
   </Folder>
+  <Folder Name="/Emailing/Smtp/">
+    <Project Path="src/Emailing.Smtp/Emailing.Smtp.csproj" />
+    <Project Path="tests/Emailing.Smtp.Tests/Emailing.Smtp.Tests.csproj" />
+  </Folder>
   <Folder Name="/Emailing/Templates/" />
   <Folder Name="/Emailing/Templates/Razor/">
     <Project Path="src/Emailing.Templates.Razor/Emailing.Templates.Razor.csproj" Id="2d0078a9-305d-43ad-aaa9-9f35f62f0873" />
