@@ -23,5 +23,5 @@ Port parsed = Port.Parse("8080");
 bool success = Port.TryParse("invalid", out var result);
 ```
 
-As with any struct, `default(Port)` has a zero value even though explicit construction and
-parsing reject zero. `TryParse` also returns this default value on failure.
+`default(Port)` represents port 1, the minimum valid value. `TryParse` also returns this
+default value on failure; check its Boolean result before using the parsed port.

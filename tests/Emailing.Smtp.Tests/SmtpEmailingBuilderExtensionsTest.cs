@@ -12,6 +12,7 @@ namespace PosInformatique.Foundations.Emailing.Smtp.Tests
     using Microsoft.Extensions.DependencyInjection;
     using MimeKit;
     using PosInformatique.Foundations.EmailAddresses;
+    using PosInformatique.Foundations.Net;
 
     public class SmtpEmailingBuilderExtensionsTest
     {
@@ -38,6 +39,17 @@ namespace PosInformatique.Foundations.Emailing.Smtp.Tests
 
             act.Should().ThrowExactly<ArgumentNullException>()
                 .WithParameterName("builder");
+        }
+
+        [Fact]
+        public void UseSmtp_WithDefaultPort()
+        {
+            var builder = new EmailingBuilder(new ServiceCollection());
+
+            builder.UseSmtp("smtp.example.com", default(Port));
+
+            using var serviceProvider = builder.Services.BuildServiceProvider();
+            serviceProvider.GetRequiredService<IEmailProvider>().Should().BeOfType<SmtpEmailProvider>();
         }
 
         [Theory]

@@ -41,7 +41,7 @@ services
 
 When authentication is not required, omit `credentials` or set it to `null`.
 The port is a `Port` value; integer values can also be passed through its implicit conversion.
-Valid port numbers range from 1 to 65535. The default `Port` value is rejected.
+Valid port numbers range from 1 to 65535. The default `Port` value represents port 1.
 MailKit automatically selects the connection security: port 465 uses TLS on connection;
 other ports use STARTTLS when the server offers it and otherwise remain unencrypted.
 This automatic mode does not enforce TLS.

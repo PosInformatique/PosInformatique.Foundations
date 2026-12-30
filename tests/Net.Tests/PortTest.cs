@@ -21,6 +21,21 @@ namespace PosInformatique.Foundations.Net.Tests
             ((int)port).Should().Be(value);
         }
 
+        [Fact]
+        public void DefaultValue()
+        {
+            var port = default(Port);
+
+            ((int)port).Should().Be(1);
+            port.Should().Be(Port.MinValue);
+            port.Should().Be(new Port(1));
+            port.GetHashCode().Should().Be(new Port(1).GetHashCode());
+            port.CompareTo(new Port(2)).Should().BeNegative();
+            port.ToString().Should().Be("1");
+            port.As<IFormattable>().ToString("D5", CultureInfo.InvariantCulture).Should().Be("00001");
+            ((int)(new Port[1])[0]).Should().Be(1);
+        }
+
         [Theory]
         [InlineData(-1)]
         [InlineData(0)]
@@ -134,7 +149,18 @@ namespace PosInformatique.Foundations.Net.Tests
             var result = Port.TryParse(value, out var port);
 
             result.Should().BeFalse();
-            ((int)port).Should().Be(0);
+            port.Should().Be(default(Port));
+            ((int)port).Should().Be(1);
+        }
+
+        [Fact]
+        public void TryParse_InvalidValue_ThroughSpanAndIParsable()
+        {
+            Port.TryParse("invalid".AsSpan(), out var spanResult).Should().BeFalse();
+            CallTryParse<Port>("invalid", CultureInfo.InvariantCulture, out var genericResult).Should().BeFalse();
+
+            ((int)spanResult).Should().Be(1);
+            ((int)genericResult).Should().Be(1);
         }
 
         [Fact]
@@ -264,6 +290,12 @@ namespace PosInformatique.Foundations.Net.Tests
             where T : IParsable<T>
         {
             return T.Parse(value, provider);
+        }
+
+        private static bool CallTryParse<T>(string value, IFormatProvider provider, out T result)
+            where T : IParsable<T>
+        {
+            return T.TryParse(value, provider, out result);
         }
     }
 }

@@ -178,13 +178,27 @@ namespace PosInformatique.Foundations.Emailing.Smtp.Tests
         }
 
         [Fact]
-        public void Constructor_WithDefaultPort()
+        public async Task SendAsync_WithDefaultPort()
         {
-            var factory = Mock.Of<ISmtpClientFactory>(MockBehavior.Strict);
-            var act = () => new SmtpEmailProvider(factory, "smtp.example.com", default(Port), null);
+            var cancellationToken = TestContext.Current.CancellationToken;
+            var smtpClient = new Mock<ISmtpClient>(MockBehavior.Strict);
+            var factory = new Mock<ISmtpClientFactory>(MockBehavior.Strict);
+            factory.Setup(f => f.Create()).Returns(smtpClient.Object);
+            smtpClient.Setup(c => c.ConnectAsync("smtp.example.com", 1, SecureSocketOptions.Auto, cancellationToken)).Returns(Task.CompletedTask);
+            smtpClient.Setup(c => c.SendAsync(It.Is<MimeMessage>(m => m.Subject == "The subject"), cancellationToken, null)).ReturnsAsync("250 OK");
+            smtpClient.Setup(c => c.DisconnectAsync(true, cancellationToken)).Returns(Task.CompletedTask);
+            smtpClient.Setup(c => c.Dispose());
+            var provider = new SmtpEmailProvider(factory.Object, "smtp.example.com", default(Port), null);
+            var message = new EmailMessage(
+                new EmailContact(EmailAddress.Parse("sender@domain.com"), string.Empty),
+                new EmailContact(EmailAddress.Parse("recipient@domain.com"), string.Empty),
+                "The subject",
+                "The HTML content");
 
-            act.Should().ThrowExactly<ArgumentOutOfRangeException>()
-                .WithParameterName("port");
+            await provider.SendAsync(message, cancellationToken);
+
+            smtpClient.VerifyAll();
+            factory.VerifyAll();
         }
     }
 }

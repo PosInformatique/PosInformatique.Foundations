@@ -36,7 +36,6 @@ namespace PosInformatique.Foundations.Emailing.Smtp
         /// <param name="credentials">The credentials used to authenticate, or <see langword="null"/> for anonymous access.</param>
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="smtpClientFactory"/> is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentException">Thrown when <paramref name="host"/> is null, empty, or white space.</exception>
-        /// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="port"/> is the default port value.</exception>
         public SmtpEmailProvider(
             ISmtpClientFactory smtpClientFactory,
             string host,
@@ -44,7 +43,7 @@ namespace PosInformatique.Foundations.Emailing.Smtp
             ICredentials? credentials)
         {
             ArgumentNullException.ThrowIfNull(smtpClientFactory);
-            ValidateServer(host, port);
+            ValidateHost(host);
 
             this.smtpClientFactory = smtpClientFactory;
             this.host = host;
@@ -105,14 +104,9 @@ namespace PosInformatique.Foundations.Emailing.Smtp
             }
         }
 
-        internal static void ValidateServer(string host, Port port)
+        internal static void ValidateHost(string host)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(host);
-
-            if (port < Port.MinValue)
-            {
-                throw new ArgumentOutOfRangeException(nameof(port), (int)port, "The port must be between 1 and 65535.");
-            }
         }
 
         private MimeEntity CreateBody(EmailMessage message)

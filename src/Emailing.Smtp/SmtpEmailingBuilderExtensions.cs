@@ -27,7 +27,6 @@ namespace Microsoft.Extensions.DependencyInjection
         /// <returns>The <paramref name="builder"/> instance to continue the configuration of the emailing feature.</returns>
         /// <exception cref="ArgumentNullException">Thrown when the <paramref name="builder"/> argument is <see langword="null"/>.</exception>
         /// <exception cref="ArgumentException">Thrown when the host is null, empty, or white space.</exception>
-        /// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="port"/> is the default port value.</exception>
         public static EmailingBuilder UseSmtp(
             this EmailingBuilder builder,
             string host,
@@ -35,7 +34,7 @@ namespace Microsoft.Extensions.DependencyInjection
             ICredentials? credentials = null)
         {
             ArgumentNullException.ThrowIfNull(builder);
-            SmtpEmailProvider.ValidateServer(host, port);
+            SmtpEmailProvider.ValidateHost(host);
 
             builder.Services.TryAddSingleton<ISmtpClientFactory, SmtpClientFactory>();
             builder.Services.TryAddSingleton<IEmailProvider>(sp =>

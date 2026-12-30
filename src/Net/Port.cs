@@ -11,8 +11,10 @@ namespace PosInformatique.Foundations.Net
     /// <summary>
     /// Represents an RFC 6335 network port number.
     /// </summary>
+    /// <remarks>The default value represents port 1.</remarks>
     public readonly struct Port : IComparable<Port>, IEquatable<Port>, IFormattable, IParsable<Port>
     {
+        // Store the port minus one so the zero-initialized struct represents port 1.
         private readonly ushort value;
 
         /// <summary>
@@ -29,7 +31,7 @@ namespace PosInformatique.Foundations.Net
                 throw new ArgumentOutOfRangeException(nameof(value), value, "The port must be between 1 and 65535.");
             }
 
-            this.value = (ushort)value;
+            this.value = (ushort)(value - 1);
         }
 
         /// <summary>
@@ -62,7 +64,7 @@ namespace PosInformatique.Foundations.Net
         /// <returns>The port number.</returns>
         public static implicit operator int(Port port)
         {
-            return port.value;
+            return port.value + 1;
         }
 
         /// <summary>
@@ -163,7 +165,7 @@ namespace PosInformatique.Foundations.Net
         /// Attempts to parse a decimal port number.
         /// </summary>
         /// <param name="s">The string containing the port number.</param>
-        /// <param name="result">The parsed port, or the default value if parsing fails.</param>
+        /// <param name="result">The parsed port, or the default value (port 1) if parsing fails.</param>
         /// <returns><see langword="true"/> if parsing succeeds; otherwise, <see langword="false"/>.</returns>
         public static bool TryParse([NotNullWhen(true)] string? s, out Port result)
         {
@@ -174,7 +176,7 @@ namespace PosInformatique.Foundations.Net
         /// Attempts to parse a decimal port number from a character span.
         /// </summary>
         /// <param name="s">The span containing the port number.</param>
-        /// <param name="result">The parsed port, or the default value if parsing fails.</param>
+        /// <param name="result">The parsed port, or the default value (port 1) if parsing fails.</param>
         /// <returns><see langword="true"/> if parsing succeeds; otherwise, <see langword="false"/>.</returns>
         public static bool TryParse(ReadOnlySpan<char> s, out Port result)
         {
@@ -214,7 +216,7 @@ namespace PosInformatique.Foundations.Net
         /// <inheritdoc/>
         public string ToString(string? format, IFormatProvider? formatProvider)
         {
-            return this.value.ToString(format, formatProvider);
+            return ((ushort)(this.value + 1)).ToString(format, formatProvider);
         }
 
         private static Port ParseCore(ReadOnlySpan<char> s, IFormatProvider? provider)
