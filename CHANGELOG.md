@@ -2,6 +2,11 @@
 
 ## Changelog
 
+### 1.9.0
+
+#### PosInformatique.Foundations.Net.Json
+- Added a new [package](./src/Net.Json/README.md) with a JSON converter for IPv4 and IPv6 addresses.
+
 ### 1.8.0
 
 #### PosInformatique.Foundations.Emailing
