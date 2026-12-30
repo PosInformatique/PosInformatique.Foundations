@@ -99,6 +99,10 @@
     <Project Path="src/MediaTypes.Json/MediaTypes.Json.csproj" Id="c229cdff-764d-4899-b763-e6b7a866dc2c" />
     <Project Path="tests/MediaTypes.Json.Tests/MediaTypes.Json.Tests.csproj" Id="b74c878a-ad2f-470b-82c9-7fe79ecc9ff1" />
   </Folder>
+  <Folder Name="/Net/">
+    <Project Path="src/Net/Net.csproj" />
+    <Project Path="tests/Net.Tests/Net.Tests.csproj" />
+  </Folder>
   <Folder Name="/Net/Json/">
     <Project Path="src/Net.Json/Net.Json.csproj" />
     <Project Path="tests/Net.Json.Tests/Net.Json.Tests.csproj" />

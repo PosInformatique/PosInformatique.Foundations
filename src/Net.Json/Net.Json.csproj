@@ -12,7 +12,7 @@
   <ItemGroup>
     <None Remove="CHANGELOG.md" />
     <Content Include="CHANGELOG.md" Pack="false" />
-    <Content Include="Icon.png" Pack="true" PackagePath="" />
+    <Content Include="..\Net\Icon.png" Pack="true" PackagePath="" />
     <Content Include="README.md" Pack="true" PackagePath="" />
   </ItemGroup>
 
