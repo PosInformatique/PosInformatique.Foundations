@@ -64,6 +64,10 @@
     <Project Path="src/Emailing.Mailjet/Emailing.Mailjet.csproj" />
     <Project Path="tests/Emailing.Mailjet.Tests/Emailing.Mailjet.Tests.csproj" />
   </Folder>
+  <Folder Name="/Emailing/Smtp/">
+    <Project Path="src/Emailing.Smtp/Emailing.Smtp.csproj" />
+    <Project Path="tests/Emailing.Smtp.Tests/Emailing.Smtp.Tests.csproj" />
+  </Folder>
   <Folder Name="/Emailing/Templates/" />
   <Folder Name="/Emailing/Templates/Razor/">
     <Project Path="src/Emailing.Templates.Razor/Emailing.Templates.Razor.csproj" Id="2d0078a9-305d-43ad-aaa9-9f35f62f0873" />
@@ -94,6 +98,14 @@
   <Folder Name="/MediaTypes/Json/">
     <Project Path="src/MediaTypes.Json/MediaTypes.Json.csproj" Id="c229cdff-764d-4899-b763-e6b7a866dc2c" />
     <Project Path="tests/MediaTypes.Json.Tests/MediaTypes.Json.Tests.csproj" Id="b74c878a-ad2f-470b-82c9-7fe79ecc9ff1" />
+  </Folder>
+  <Folder Name="/Net/">
+    <Project Path="src/Net/Net.csproj" />
+    <Project Path="tests/Net.Tests/Net.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Net/Json/">
+    <Project Path="src/Net.Json/Net.Json.csproj" />
+    <Project Path="tests/Net.Json.Tests/Net.Json.Tests.csproj" />
   </Folder>
   <Folder Name="/People/">
     <Project Path="src/People/People.csproj" />

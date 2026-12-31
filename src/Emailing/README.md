@@ -17,6 +17,7 @@ The actual transport (SMTP, Azure Communication Service, Graph API, etc.) is del
 Existing implementations are available in the following packages:
 - Azure Communication Service: [PosInformatique.Foundations.Emailing.Azure](https://www.nuget.org/packages/PosInformatique.Foundations.Emailing.Azure/).
 - Microsoft Graph API: [PosInformatique.Foundations.Emailing.Graph](https://www.nuget.org/packages/PosInformatique.Foundations.Emailing.Graph/).
+- SMTP: [PosInformatique.Foundations.Emailing.Smtp](https://www.nuget.org/packages/PosInformatique.Foundations.Emailing.Smtp/).
 
 ## Install
 
@@ -45,7 +46,7 @@ and one of its concrete implementations (for example
 - Pluggable `IEmailProvider` to send the final `EmailMessage` (transport-agnostic design).
 - Support of the *Importance* of the e-mails (**Low**, **Normal** and **High**).
 - Support for sending emails with attachments.
-- Optional Reply-To contact for responses, supported by the Azure, Graph and Mailjet providers.
+- Optional Reply-To contact for responses, supported by the Azure, Graph, Mailjet, and SMTP providers.
 
 ## Basic concepts
 
@@ -158,9 +159,11 @@ This package only defines the abstraction. A typical provider implementation is 
 
 - [PosInformatique.Foundations.Emailing.Azure](https://www.nuget.org/packages/PosInformatique.Foundations.Emailing.Azure/).
 - [PosInformatique.Foundations.Emailing.Graph](https://www.nuget.org/packages/PosInformatique.Foundations.Emailing.Graph/).
+- [PosInformatique.Foundations.Emailing.Smtp](https://www.nuget.org/packages/PosInformatique.Foundations.Emailing.Smtp/).
 
-See the [PosInformatique.Foundations.Emailing.Azure](../Emailing.Azure/README.md)
-or [PosInformatique.Foundations.Emailing.Graph](../Emailing.Graph/README.md)
+See the [PosInformatique.Foundations.Emailing.Azure](../Emailing.Azure/README.md),
+the [PosInformatique.Foundations.Emailing.Graph](../Emailing.Graph/README.md),
+or [PosInformatique.Foundations.Emailing.Smtp](../Emailing.Smtp/README.md)
 documentation for an example of provider registration.
 
 ## Usage
@@ -284,6 +287,7 @@ The typical flow is:
 - [NuGet package: Emailing (core library)](https://www.nuget.org/packages/PosInformatique.Foundations.Emailing/)
 - [NuGet package: Emailing.Azure](https://www.nuget.org/packages/PosInformatique.Foundations.Emailing.Azure/)
 - [NuGet package: Emailing.Graph](https://www.nuget.org/packages/PosInformatique.Foundations.Emailing.Graph/)
+- [NuGet package: Emailing.Smtp](https://www.nuget.org/packages/PosInformatique.Foundations.Emailing.Smtp/)
 - [NuGet package: Text.Templating.Razor](https://www.nuget.org/packages/PosInformatique.Foundations.Text.Templating.Razor/)
 - [NuGet package: Text.Templating.Scriban](https://www.nuget.org/packages/PosInformatique.Foundations.Text.Templating.Scriban/)
 - [Source code](https://github.com/PosInformatique/PosInformatique.Foundations)

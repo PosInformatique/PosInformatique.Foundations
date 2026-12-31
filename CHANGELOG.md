@@ -2,6 +2,17 @@
 
 ## Changelog
 
+### 1.9.0
+
+#### PosInformatique.Foundations.Emailing.Smtp
+- Added a new [package](./src/Emailing.Smtp/README.md) with an SMTP email provider based on MailKit.
+
+#### PosInformatique.Foundations.Net
+- Added a new [package](./src/Net/README.md) with the `Port` value type.
+
+#### PosInformatique.Foundations.Net.Json
+- Added a new [package](./src/Net.Json/README.md) with a JSON converter for IPv4 and IPv6 addresses.
+
 ### 1.8.0
 
 #### PosInformatique.Foundations.Emailing

@@ -16,6 +16,7 @@
     <PackageVersion Include="FluentValidation" Version="12.0.0" />
     <PackageVersion Include="libphonenumber-csharp" Version="9.0.1" />
     <PackageVersion Include="Mailjet.Api" Version="4.0.0" />
+    <PackageVersion Include="MailKit" Version="4.16.0" />
     <PackageVersion Include="Microsoft.AspNetCore.Components.Web" Version="$(DotNetVersion)" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="$(DotNetVersion)" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="$(DotNetVersion)" />
@@ -32,6 +33,7 @@
     <PackageVersion Include="Microsoft.Extensions.Logging" Version="$(DotNetVersion)" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="$(DotNetVersion)" />
     <PackageVersion Include="Microsoft.Extensions.Options" Version="$(DotNetVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Validation" Version="10.0.16" Condition="'$(TargetFramework)' == 'net10.0'" />
     <PackageVersion Include="Microsoft.Graph" Version="6.0.3" />
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
     <PackageVersion Include="Microsoft.Testing.Extensions.TrxReport" Version="2.5.3" />
@@ -39,14 +41,15 @@
     <PackageVersion Include="PosInformatique.AwesomeAssertions.Json" Version="1.0.0" />
     <PackageVersion Include="PosInformatique.Moq.Analyzers" Version="2.2.0" />
     <PackageVersion Include="Scriban" Version="7.2.2" />
-    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.37.0.15768" />
+    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="8.0.2" Condition="'$(TargetFramework)' == 'net8.0'" />
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="9.0.21" Condition="'$(TargetFramework)' == 'net9.0'" />
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.13" Condition="'$(TargetFramework)' == 'net10.0'" />
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="$(DotNetVersion)" Condition="'$(TargetFramework)' == 'net11.0'" />
+    <PackageVersion Include="System.Text.Json" Version="10.0.16" Condition="'$(TargetFramework)' == 'net8.0' Or '$(TargetFramework)' == 'net9.0'" />
     <PackageVersion Include="StyleCop.Analyzers" Version="1.3.180" />
-    <PackageVersion Include="xunit.analyzers" Version="2.3.0" />
-    <PackageVersion Include="xunit.v3.assert" Version="4.0.3" />
-    <PackageVersion Include="xunit.v3.core.mtp-v2" Version="4.0.3" />
+    <PackageVersion Include="xunit.analyzers" Version="2.4.0" />
+    <PackageVersion Include="xunit.v3.assert" Version="4.0.4" />
+    <PackageVersion Include="xunit.v3.core.mtp-v2" Version="4.0.4" />
   </ItemGroup>
 </Project>
